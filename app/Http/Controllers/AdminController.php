@@ -32,7 +32,7 @@ class AdminController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'name' => 'required|varchar|max:255',
+            'name' => 'required|string|max:255',
             'email' => 'required|email|unique:users',
             'password' => 'required|min:6',
         ]);
@@ -63,7 +63,7 @@ class AdminController extends Controller
         }
 
         $request->validate([
-            'name' => 'required|varchar|max:255',
+            'name' => 'required|string|max:255',
             'email' => 'required|email|unique:users,email,' . $admin->id,
             'password' => 'nullable|min:6',
         ]);
